@@ -60,14 +60,19 @@
         <!-- Live metrics -->
         <div class="stats-col">
           <div class="card stat">
-            <span class="muted">Valid Reps</span>
+            <span class="muted">Correct Reps</span>
             <div id="repsEl" class="big-num">0</div>
             <span class="muted">Target: <span id="targetRepsEl">8</span> reps</span>
           </div>
           <div class="card stat">
+            <span class="muted">Shallow Reps</span>
+            <div id="shallowRepsEl" class="big-num">0</div>
+            <span class="muted">Not deep enough</span>
+          </div>
+          <div class="card stat">
             <span class="muted">Knee Angle</span>
             <div id="angleEl" class="big-num">--</div>
-            <span class="muted">Ideal bottom of rep: 80° - 105°</span>
+            <span id="idealText" class="muted">Ideal bottom of rep: 80° - 105°</span>
           </div>
           <div class="card stat">
             <span class="muted">Average Accuracy</span>
@@ -75,6 +80,20 @@
             <span id="adaptiveEl" class="muted">Plan: normal</span>
           </div>
         </div>
+      </section>
+
+      <!-- Kaggle dataset selector (shown automatically when a Kaggle CSV is loaded) -->
+      <section id="kagglePanel" class="card" hidden>
+        <div class="card-head">
+          <strong>Kaggle squat dataset — choose a session</strong>
+          <span id="kaggleInfo" class="muted"></span>
+        </div>
+        <div class="kaggle-controls">
+          <label>Video <select id="videoSelect"></select></label>
+          <label>Form class <select id="labelSelect"></select></label>
+          <button id="loadSequenceBtn" class="primary">Use selected sequence</button>
+        </div>
+        <p class="muted" style="margin:8px 0 0;">Uses right_knee_angle for one video and one form class, sorted by frame. Loads a squat-specific auto-calibrated profile.</p>
       </section>
 
       <!-- Chart -->
@@ -95,8 +114,12 @@
           <div id="cTotalEl" class="big-num">0</div>
         </div>
         <div class="card stat">
-          <span class="muted">Valid Reps</span>
+          <span class="muted">Correct Reps</span>
           <div id="cValidEl" class="big-num">0</div>
+        </div>
+        <div class="card stat">
+          <span class="muted">Shallow Reps</span>
+          <div id="cShallowEl" class="big-num warn-text">0</div>
         </div>
         <div class="card stat">
           <span class="muted">Risk Alerts (depth or strain)</span>

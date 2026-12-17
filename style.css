@@ -125,3 +125,24 @@ input[type="file"] { display: none; }
   background: rgba(245, 158, 11, 0.16);
   border-left-color: var(--warn);
 }
+.kaggle-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.kaggle-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+select {
+  background: #334155;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
