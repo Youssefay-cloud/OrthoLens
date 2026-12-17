@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrthoLens — Smart Movement Rehab Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>OrthoLens</h1>
+        <p class="subtitle">Multimedia at-home rehabilitation assistant (sample dataset)</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="patient">Patient</button>
+        <button class="tab-btn" data-tab="clinician">Clinician Report</button>
+      </div>
+    </header>
+
+    <!-- Privacy and consent -->
+    <section class="card consent-bar">
+      <label class="checkbox-wrap">
+        <input type="checkbox" id="consentCheck" />
+        <span>I agree to local processing of my movement data (no video is uploaded)</span>
+      </label>
+      <span class="badge" id="privacyBadge">Waiting for consent</span>
+    </section>
+
+    <!-- Patient view -->
+    <main id="patientView">
+      <section class="card toolbar">
+        <div class="btn-group">
+          <button id="stepBtn" class="primary">Next Reading</button>
+          <button id="autoBtn" class="secondary">Auto Play</button>
+          <button id="camBtn" class="secondary">Start Camera</button>
+          <button id="resetBtn" class="secondary">Reset</button>
+        </div>
+        <div class="file-upload">
+          <label for="csvInput" class="upload-label">Load CSV data</label>
+          <input type="file" id="csvInput" accept=".csv" />
+        </div>
+      </section>
+
+      <section class="grid-main">
+        <!-- Camera / skeleton -->
+        <div class="card stage-card">
+          <div class="card-head">
+            <strong>Motion Tracking (Pose Overlay)</strong>
+            <span id="sourceLabel" class="muted">Source: sample data</span>
+          </div>
+          <div class="stage-box">
+            <video id="webcamVideo" autoplay playsinline muted hidden></video>
+            <canvas id="poseCanvas" width="440" height="270"></canvas>
+          </div>
+          <div id="tipBox" class="alert">Ready: press "Start Camera", "Auto Play", or load a CSV file.</div>
+        </div>
+
+        <!-- Live metrics -->
+        <div class="stats-col">
+          <div class="card stat">
+            <span class="muted">Valid Reps</span>
+            <div id="repsEl" class="big-num">0</div>
+            <span class="muted">Target: <span id="targetRepsEl">8</span> reps</span>
+          </div>
+          <div class="card stat">
+            <span class="muted">Knee Angle</span>
+            <div id="angleEl" class="big-num">--</div>
+            <span class="muted">Ideal bottom of rep: 80° - 105°</span>
+          </div>
+          <div class="card stat">
+            <span class="muted">Average Accuracy</span>
+            <div id="accEl" class="big-num">--</div>
+            <span id="adaptiveEl" class="muted">Plan: normal</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chart -->
+      <section class="card">
+        <div class="card-head">
+          <strong>Accuracy % (vertical) per Rep (horizontal)</strong>
+          <span class="muted">Green: good form | Orange: needs correction</span>
+        </div>
+        <canvas id="chartCanvas" height="165"></canvas>
+      </section>
+    </main>
+
+    <!-- Clinician view -->
+    <section id="clinicianView" hidden>
+      <div class="grid-3">
+        <div class="card stat">
+          <span class="muted">Total Attempts</span>
+          <div id="cTotalEl" class="big-num">0</div>
+        </div>
+        <div class="card stat">
+          <span class="muted">Valid Reps</span>
+          <div id="cValidEl" class="big-num">0</div>
+        </div>
+        <div class="card stat">
+          <span class="muted">Risk Alerts (depth or strain)</span>
+          <div id="cAlertsEl" class="big-num warn-text">0</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-head">
+          <strong>Clinical Summary and Actions</strong>
+          <button id="escalateBtn" class="primary">Download Clinician Report</button>
+        </div>
+        <p id="clinicianNote" class="muted" style="line-height:1.8;">
+          No data yet. Start a session to see recommendations.
+        </p>
+        <div id="escalateStatus" class="alert" hidden></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
