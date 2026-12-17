@@ -424,6 +424,16 @@ $("camBtn").addEventListener("click", () => {
   else if (!starting) startCamera();
 });
 
+function resetKagglePanel(infoText = 'No Kaggle CSV loaded yet — use "Load CSV data"') {
+  kaggleRows = [];
+  $("videoSelect").innerHTML = '<option value="">—</option>';
+  $("labelSelect").innerHTML = '<option value="">—</option>';
+  $("videoSelect").disabled = true;
+  $("labelSelect").disabled = true;
+  $("loadSequenceBtn").disabled = true;
+  $("kaggleInfo").textContent = infoText;
+}
+
 function fillKaggleSelectors() {
   const videos = [...new Set(kaggleRows.map((r) => r.video))].sort();
   const labels = [...new Set(kaggleRows.map((r) => r.rawLabel))].sort((a, b) => a - b);
@@ -433,10 +443,14 @@ function fillKaggleSelectors() {
     const name = KAGGLE_LABEL_NAMES[l] || `Label ${l}`;
     return `<option value="${l}">${name}${l === 0 || l === 1 ? ` — code ${code}` : ""}</option>`;
   }).join("");
+  $("videoSelect").disabled = false;
+  $("labelSelect").disabled = false;
+  $("loadSequenceBtn").disabled = false;
 }
 
 function loadSelectedKaggleSequence() {
   if (!$("consentCheck").checked) return say("Please accept the consent option first.", true);
+  if ($("loadSequenceBtn").disabled) return say('Load data/squat_features_augmented.csv first with "Load CSV data".', true);
   const video = $("videoSelect").value;
   const rawLabel = Number($("labelSelect").value);
   const seq = kaggleRows
@@ -484,7 +498,6 @@ async function loadCsvText(text, filename) {
     stopAuto();
     stopCamera();
     fillKaggleSelectors();
-    $("kagglePanel").hidden = false;
     $("kaggleInfo").textContent = `${filename}: ${kaggleRows.length} rows, right_knee_angle`;
     $("kagglePanel").scrollIntoView({ behavior: "smooth", block: "center" });
     return say(`Detected Kaggle squat dataset (${kaggleRows.length} rows). Choose a Video and Form class above, then press "Use selected sequence".`);
@@ -499,8 +512,7 @@ async function loadCsvText(text, filename) {
   if (!parsed.length) return say("The CSV needs a joint angle column such as knee_angle_deg.", true);
   stopAuto();
   stopCamera();
-  $("kagglePanel").hidden = true;
-  kaggleRows = [];
+  resetKagglePanel(`Loaded ${filename} (standard CSV). Load squat_features_augmented.csv for Kaggle Video/Form selection.`);
   sessionMeta = null;
   setRules(rehabRules(), "Ideal bottom of rep: 80° - 105°");
   dataset = parsed;

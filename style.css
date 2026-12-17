@@ -146,4 +146,8 @@ select {
   padding: 8px 10px;
   font-size: 0.9rem;
 }
+button:disabled, select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 

@@ -43,18 +43,18 @@
         </div>
       </section>
 
-      <!-- Kaggle dataset selector (shown automatically when a Kaggle CSV is loaded) -->
-      <section id="kagglePanel" class="card" hidden>
+      <!-- Kaggle dataset selector -->
+      <section id="kagglePanel" class="card">
         <div class="card-head">
           <strong>Kaggle squat dataset — choose a session</strong>
-          <span id="kaggleInfo" class="muted"></span>
+          <span id="kaggleInfo" class="muted">No Kaggle CSV loaded yet — use "Load CSV data"</span>
         </div>
         <div class="kaggle-controls">
-          <label>Video <select id="videoSelect"></select></label>
-          <label>Form class <select id="labelSelect"></select></label>
-          <button id="loadSequenceBtn" class="primary">Use selected sequence</button>
+          <label>Video <select id="videoSelect" disabled><option value="">—</option></select></label>
+          <label>Form class <select id="labelSelect" disabled><option value="">—</option></select></label>
+          <button id="loadSequenceBtn" class="primary" disabled>Use selected sequence</button>
         </div>
-        <p class="muted" style="margin:8px 0 0;">Uses right_knee_angle for one video and one form class, sorted by frame. Loads a squat-specific video-calibrated profile.</p>
+        <p class="muted" style="margin:8px 0 0;">Load <code>data/squat_features_augmented.csv</code> to enable Video and Form class selection. Uses right_knee_angle for one video and one form class, sorted by frame.</p>
       </section>
 
       <section class="grid-main">
