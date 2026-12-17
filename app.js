@@ -486,7 +486,8 @@ async function loadCsvText(text, filename) {
     fillKaggleSelectors();
     $("kagglePanel").hidden = false;
     $("kaggleInfo").textContent = `${filename}: ${kaggleRows.length} rows, right_knee_angle`;
-    return say(`Detected Kaggle squat dataset (${kaggleRows.length} rows). Choose a video and form class, then press "Use selected sequence".`);
+    $("kagglePanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    return say(`Detected Kaggle squat dataset (${kaggleRows.length} rows). Choose a Video and Form class above, then press "Use selected sequence".`);
   }
 
   let a = headers.findIndex((h) => h.includes("knee") && h.includes("angle"));

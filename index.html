@@ -43,6 +43,20 @@
         </div>
       </section>
 
+      <!-- Kaggle dataset selector (shown automatically when a Kaggle CSV is loaded) -->
+      <section id="kagglePanel" class="card" hidden>
+        <div class="card-head">
+          <strong>Kaggle squat dataset — choose a session</strong>
+          <span id="kaggleInfo" class="muted"></span>
+        </div>
+        <div class="kaggle-controls">
+          <label>Video <select id="videoSelect"></select></label>
+          <label>Form class <select id="labelSelect"></select></label>
+          <button id="loadSequenceBtn" class="primary">Use selected sequence</button>
+        </div>
+        <p class="muted" style="margin:8px 0 0;">Uses right_knee_angle for one video and one form class, sorted by frame. Loads a squat-specific video-calibrated profile.</p>
+      </section>
+
       <section class="grid-main">
         <!-- Camera / skeleton -->
         <div class="card stage-card">
@@ -80,20 +94,6 @@
             <span id="adaptiveEl" class="muted">Plan: normal</span>
           </div>
         </div>
-      </section>
-
-      <!-- Kaggle dataset selector (shown automatically when a Kaggle CSV is loaded) -->
-      <section id="kagglePanel" class="card" hidden>
-        <div class="card-head">
-          <strong>Kaggle squat dataset — choose a session</strong>
-          <span id="kaggleInfo" class="muted"></span>
-        </div>
-        <div class="kaggle-controls">
-          <label>Video <select id="videoSelect"></select></label>
-          <label>Form class <select id="labelSelect"></select></label>
-          <button id="loadSequenceBtn" class="primary">Use selected sequence</button>
-        </div>
-        <p class="muted" style="margin:8px 0 0;">Uses right_knee_angle for one video and one form class, sorted by frame. Loads a squat-specific auto-calibrated profile.</p>
       </section>
 
       <!-- Chart -->
